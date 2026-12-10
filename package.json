@@ -1,0 +1,7 @@
+{
+  "name": "creator-sponsor-kit",
+  "version": "1.0.0",
+  "description": "Turn your channel stats into a sponsor-ready media kit, rate card, outreach emails and deal tracker — free, in your browser.",
+  "license": "MIT",
+  "scripts": { "test": "node --test tests/sponsor.test.js" }
+}

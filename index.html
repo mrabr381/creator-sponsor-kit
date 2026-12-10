@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator Sponsor Kit — YouTube Media Kit + Sponsor Rate Calculator</title>
+<meta name="description" content="Turn your channel stats into a sponsor-ready media kit, rate card, outreach emails and deal tracker. Free, in your browser — nothing uploaded.">
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#111827}
+  header{background:#0f172a;color:#fff;padding:20px}
+  header h1{margin:0;font-size:24px}
+  header h1 span{color:#38bdf8}
+  header p{margin:6px 0 0;color:#cbd5e1;max-width:760px}
+  main{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:20px;padding:20px;max-width:1280px;margin:0 auto;align-items:start}
+  main>*{min-width:0}
+  @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+  .panel{background:#fff;border-radius:12px;padding:18px;margin-bottom:20px}
+  .panel h2{margin:0 0 6px;font-size:18px}
+  .panel h3{margin:18px 0 6px;font-size:15px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+  input,select,textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+  textarea{resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row>*{min-width:0}
+  .row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+  .row4>*{min-width:0}
+  button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:600}
+  .btn-primary{background:#0284c7;color:#fff}
+  .btn-dark{background:#0f172a;color:#fff}
+  .btn-ghost{background:#e5e7eb;color:#111827}
+  .btn-danger{background:#fee2e2;color:#991b1b;padding:6px 8px;font-size:13px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hint{font-size:13px;color:#475569;line-height:1.5}
+  .formula{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  /* Rate cards */
+  .rates{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+  .rate{border:2px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center}
+  .rate.target{border-color:#0284c7;background:#f0f9ff}
+  .rate .amt{font-size:28px;font-weight:800}
+  .rate .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#475569}
+  .rate .sub{font-size:12px;color:#64748b}
+  /* Media kit sheet */
+  .kit{border:2px solid #0f172a;border-radius:12px;padding:22px;background:#fff}
+  .kit h2{margin:0;font-size:26px}
+  .kit .tag{color:#0284c7;font-weight:700;margin:4px 0 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;min-width:0}
+  .stat b{display:block;font-size:20px;overflow-wrap:anywhere}
+  .stat span{font-size:12px;color:#475569}
+  .table-wrap{overflow-x:auto;max-width:100%}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid #e5e7eb;padding:8px 6px;text-align:left;vertical-align:top}
+  th{background:#f8fafc}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  tr.sel td{background:#f0f9ff;font-weight:700}
+  ul.check{list-style:none;padding:0;margin:8px 0}
+  ul.check li{padding:7px 0 7px 28px;position:relative;line-height:1.5;border-bottom:1px solid #f1f5f9}
+  ul.check li:before{content:"☐";position:absolute;left:2px;color:#0284c7;font-weight:700}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .tabs button{background:#e5e7eb}
+  .tabs button.active{background:#0f172a;color:#fff}
+  .email-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+  .email-box .subj{font-weight:800;margin-bottom:8px}
+  .tracker input,.tracker select{padding:6px 7px;font-size:13px}
+  .tracker td{min-width:76px}
+  .tracker td.wide{min-width:118px}
+  .tracker td.act{min-width:40px}
+  .tracker th{font-size:12px}
+  footer.site-footer{max-width:1280px;margin:0 auto 30px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;text-align:center}
+  footer.site-footer a.star-link{color:#38bdf8;font-weight:600;text-decoration:none;font-size:15px}
+  footer.site-footer img{display:block}
+  @media(max-width:640px){
+    main{padding:12px;gap:14px}
+    .panel{padding:14px}
+    .row{grid-template-columns:1fr}
+    .row4{grid-template-columns:1fr 1fr}
+    .rates{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .kit{padding:16px}
+    .kit h2{font-size:22px}
+    .actions button{flex:1 1 auto}
+    header{padding:16px 12px}
+    header h1{font-size:20px}
+  }
+  @media print{
+    body{background:#fff}
+    header,main .inputs,.no-print,footer.site-footer{display:none !important}
+    main{display:block;padding:0;max-width:none}
+    .panel{box-shadow:none;border:0;padding:0;margin:0}
+    .kit{border:0;border-radius:0;padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Creator <span>Sponsor Kit</span></h1>
+  <p>Turn your real channel numbers into a sponsor-ready media kit, rate card, outreach emails and deal tracker. Priced on expected views — not subscriber vanity. Free, in your browser, nothing uploaded.</p>
+</header>
+
+<main>
+  <div class="panel inputs">
+    <h2>Your channel</h2>
+    <p class="hint">Sample channel <b>Desk Setup Lab</b> is preloaded — edit anything and every output updates live.</p>
+
+    <label for="channelName">Channel name</label>
+    <input id="channelName" type="text">
+    <label for="niche">Niche</label>
+    <input id="niche" type="text">
+    <div class="row">
+      <div><label for="subscribers">Subscribers</label><input id="subscribers" type="number" min="0" step="1"></div>
+      <div><label for="avgViews">Average views / video</label><input id="avgViews" type="number" min="0" step="1"></div>
+    </div>
+    <div class="row">
+      <div><label for="engagementRate">Engagement rate %</label><input id="engagementRate" type="number" min="0" max="100" step="0.1"></div>
+      <div><label for="uploadFrequency">Upload frequency</label><input id="uploadFrequency" type="text"></div>
+    </div>
+
+    <label>Audience geography split % (US / UK / DE / Other)</label>
+    <div class="row4">
+      <input id="geoUS" type="number" min="0" max="100" aria-label="US percent">
+      <input id="geoUK" type="number" min="0" max="100" aria-label="UK percent">
+      <input id="geoDE" type="number" min="0" max="100" aria-label="DE percent">
+      <input id="geoOther" type="number" min="0" max="100" aria-label="Other percent">
+    </div>
+    <p class="hint" id="geoHint"></p>
+
+    <label for="integrationType">Integration type</label>
+    <select id="integrationType">
+      <option value="mention">Mention (15–30s) — 0.4×</option>
+      <option value="integration">60-second integration — 1.0×</option>
+      <option value="dedicated">Dedicated video — 2.5×</option>
+    </select>
+    <label for="nicheIntent">Niche buying-intent level</label>
+    <select id="nicheIntent">
+      <option value="low">Low — general entertainment (0.8×)</option>
+      <option value="medium">Medium — hobby / interest (1.0×)</option>
+      <option value="high">High — gear &amp; product buyers (1.3×)</option>
+      <option value="premium">Premium — finance / B2B / software (1.6×)</option>
+    </select>
+    <label for="brandFit">Best-fit brands</label>
+    <input id="brandFit" type="text">
+    <label for="contactEmail">Contact email (shown on kit)</label>
+    <input id="contactEmail" type="email">
+    <label for="brandName">Brand name for emails</label>
+    <input id="brandName" type="text" placeholder="e.g. Example Monitor Co">
+
+    <div class="actions">
+      <button class="btn-ghost" id="resetSample" type="button">Reset sample</button>
+    </div>
+
+    <h3>How the price is worked out</h3>
+    <div class="formula" id="formulaBox"></div>
+    <p class="hint">Subscriber count is shown on the kit for context but is <b>not</b> in the formula — sponsors buy expected views. Rates are planning estimates, not a promise that a brand will pay them.</p>
+  </div>
+
+  <div>
+    <div class="panel">
+      <h2>Rate card</h2>
+      <p class="hint" id="rateIntro"></p>
+      <div class="rates">
+        <div class="rate"><div class="lbl">Low</div><div class="amt" id="rateLow">$0</div><div class="sub">CPM $15 · first deal / small brand</div></div>
+        <div class="rate target"><div class="lbl">Target ★</div><div class="amt" id="rateTarget">$0</div><div class="sub">CPM $25 · quote this first</div></div>
+        <div class="rate"><div class="lbl">Stretch</div><div class="amt" id="rateStretch">$0</div><div class="sub">CPM $40 · premium scope / usage</div></div>
+      </div>
+      <div class="table-wrap">
+        <table aria-label="Full rate card">
+          <thead><tr><th>Format</th><th class="num">Low</th><th class="num">Target</th><th class="num">Stretch</th></tr></thead>
+          <tbody id="rateCardBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>One-page media kit</h2>
+      <p class="hint no-print">This is the page you send brands. Click <b>Print / Save PDF</b> — print CSS outputs only this kit.</p>
+      <div class="kit" id="mediaKit">
+        <h2 id="kitName">Desk Setup Lab</h2>
+        <p class="tag" id="kitHeadline"></p>
+        <div class="stats">
+          <div class="stat"><b id="kitSubs">0</b><span>Subscribers</span></div>
+          <div class="stat"><b id="kitViews">0</b><span>Avg views / video</span></div>
+          <div class="stat"><b id="kitEng">0%</b><span>Engagement rate</span></div>
+          <div class="stat"><b id="kitTarget">$0</b><span id="kitTargetLbl">Target rate</span></div>
+        </div>
+        <p><b>Niche:</b> <span id="kitNiche"></span><br>
+        <b>Audience:</b> <span id="kitGeo"></span><br>
+        <b>Uploads:</b> <span id="kitFreq"></span><br>
+        <b>Best-fit brands:</b> <span id="kitFit"></span></p>
+        <h3>Why sponsor this channel</h3>
+        <ul id="kitWhy"></ul>
+        <h3>Rate card (USD)</h3>
+        <div class="table-wrap">
+          <table aria-label="Media kit rate card">
+            <thead><tr><th>Format</th><th class="num">Low</th><th class="num">Target</th><th class="num">Stretch</th></tr></thead>
+            <tbody id="kitRateBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">Rates estimated from expected views × CPM band × engagement × niche intent × format. Final price depends on scope, usage rights and timeline. <span id="kitContact"></span></p>
+      </div>
+      <div class="actions no-print">
+        <button class="btn-primary" id="printKit" type="button">Print / Save PDF</button>
+        <button class="btn-dark" id="copyKit" type="button">Copy kit as text</button>
+      </div>
+    </div>
+
+    <div class="panel no-print">
+      <h2>Outreach emails</h2>
+      <p class="hint">Three ready drafts using your live target rate. Personalise the brand name above, then copy and send from your own email — this tool never sends mail or scrapes addresses.</p>
+      <div class="tabs">
+        <button type="button" data-email="cold" class="active">Cold pitch</button>
+        <button type="button" data-email="warm">Warm pitch</button>
+        <button type="button" data-email="followUp">Follow-up</button>
+      </div>
+      <div class="email-box"><div class="subj" id="emailSubject"></div><div id="emailBody"></div></div>
+      <div class="actions"><button class="btn-primary" id="copyEmail" type="button">Copy email</button></div>
+    </div>
+
+    <div class="panel no-print">
+      <h2>Sponsor-fit checklist</h2>
+      <ul class="check" id="fitList"></ul>
+      <h2 style="margin-top:20px">Disclosure checklist</h2>
+      <ul class="check" id="disclosureList"></ul>
+      <p class="hint">Disclosure reminders only — not legal advice. Check your country's advertising rules before publishing a sponsored video.</p>
+    </div>
+
+    <div class="panel no-print">
+      <h2>Deal tracker</h2>
+      <p class="hint">Edit cells directly. Add brands as you pitch them, then export a CSV for your records. Two sample rows are included — replace them.</p>
+      <div class="table-wrap">
+        <table class="tracker" aria-label="Deal tracker">
+          <thead><tr><th>Brand</th><th>Contact</th><th>Status</th><th>Integration</th><th>Quoted $</th><th>Follow-up</th><th>Notes</th><th></th></tr></thead>
+          <tbody id="trackerBody"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn-ghost" id="addRow" type="button">Add brand</button>
+        <button class="btn-primary" id="exportCsv" type="button">Export CSV</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="star-link" href="https://github.com/mrabr381/creator-sponsor-kit">★ Star on GitHub</a>
+  <a class="star-link" href="https://www.buymeacoffee.com/muhammadabubakar">☕ Buy me a coffee</a>
+</footer>
+
+<script src="sponsor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
